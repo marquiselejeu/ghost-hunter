@@ -25,7 +25,8 @@ Le jeu dessine tout lui-même. Pour remplacer un dessin ou un emoji par une imag
 
 | Fichier | Rôle |
 | --- | --- |
-| `img/logo.png` | logo du menu principal |
+| `img/affiche.jpg` | affiche du menu principal, format paysage, sujet au centre |
+| `img/logo.png` | logo (plus affiché dans le jeu) |
 | `img/ghosts/<id>.png` | un esprit (identifiants dans `TYPES`) |
 | `img/gear/<id>.png` | une arme, une lampe, un gadget (`GEAR`) ou un objet (`ITEMS`) |
 | `img/clients/<id>.png` | un client (`CLIENTS`) |

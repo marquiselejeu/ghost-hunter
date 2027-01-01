@@ -30,7 +30,7 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 
 /* =====================================================================
-   IMAGES OPTIONNELLES (img/ghosts/<id>.png, img/logo.png, img/ui/<nom>.png)
+   IMAGES OPTIONNELLES (img/ghosts/<id>.png, img/ui/<nom>.png)
    ===================================================================== */
 const IMG={};
 function loadImg(key,src,cb){const i=new Image();i.onload=()=>{IMG[key]=i;cb&&cb(i)};i.src=src}
@@ -43,7 +43,6 @@ Object.keys(CLIENTS).forEach(k=>artLoad('client-'+k,`img/clients/${k}.png`));
 PLACE_KEYS.forEach(k=>artLoad('decor-'+(k||'salon'),`img/decor/${k||'salon'}.jpg`));
 // Image si elle existe, sinon emoji
 const pic=(key,ic)=>IMG[key]?`<img src="${IMG[key].src}" alt="">`:ic;
-loadImg('logo','img/logo.png');
 document.querySelectorAll('[data-ic]').forEach(el=>artLoad('ui-'+el.dataset.ic,`img/ui/${el.dataset.ic}.png`,i=>{el.textContent='';el.appendChild(i.cloneNode())}));
 GRADES.forEach((G,i)=>loadImg('grade'+i,`img/ui/grade${i}.png`,()=>refreshHub()));
 
@@ -1006,12 +1005,6 @@ $('go').onclick=async()=>{
   jingle();open('hub');
   if(S.stats.caps===0)setTimeout(()=>toast('Bienvenue au QG, stagiaire !','Commence par une chasse, ou va voir ta première cliente dans Missions.'),600);
 };
-
-const lc=$('logo').getContext('2d');
-(function logo(n){if(!$('start').hidden){lc.clearRect(0,0,360,360);
-  if(IMG.logo){const im=IMG.logo,s=Math.min(340/im.width,340/im.height);lc.drawImage(im,180-im.width*s/2,180-im.height*s/2+Math.sin(n/600)*8,im.width*s,im.height*s)}
-  else drawSpirit(lc,'bob',180,200+Math.sin(n/600)*10,80,n/1000,.95,0)}
-  requestAnimationFrame(logo)})(0);
 
 if(location.hash==='#debug')window.GH={get S(){return S},set S(v){S=v},step,render,look:(a,b=0)=>{yaw=a;pitch=b;updateCam()},place:k=>S.place=k,openBrief,missions:MISSIONS,pause:v=>paused=v,hold:v=>holding=v,spirits:()=>spirits,run:()=>run,fx:()=>fx,startRun,endRun,capture,addXp,open,save,refreshAll};
 hot?.ready?hot.ready(d=>load(d)):load(hot?.data);

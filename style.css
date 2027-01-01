@@ -41,7 +41,6 @@ h2{font-family:Creepster,Fredoka,cursive;font-weight:400;font-size:34px;line-hei
 h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 0 6px;text-align:left;font-weight:600}
 .sub{color:#cfc6ef;margin:6px 0 14px}
 .fine{font-size:13px;color:#9d94bf;margin-top:12px}
-#logo{width:180px;height:180px;display:block;margin:0 auto}
 .big{background:var(--pink);color:#fff;font-weight:700;font-size:19px;border-radius:16px;padding:14px 26px;min-height:52px;box-shadow:0 6px 0 #a2265f}
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #a2265f}
 .how{text-align:left;background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px 12px 30px;margin:18px 0 0;font-size:15px}
@@ -124,13 +123,22 @@ h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 
 /* ---- Menu principal ---- */
 [hidden]{display:none!important}
-#start{background:radial-gradient(90% 60% at 50% 35%,rgba(12,9,24,.25),rgba(12,9,24,.88))}
-#start .card{padding:10px 0}
-#logo{width:240px;height:240px}
-#start h1{font-size:clamp(50px,15vw,72px);text-shadow:0 4px 0 #17492f,0 0 30px rgba(124,255,178,.4)}
-.menu{display:flex;flex-direction:column;gap:12px;width:min(100%,290px);margin:20px auto 0}
-.menu .big{font-size:24px;padding:16px}
-.menu .ghost{background:rgba(18,15,31,.75);font-weight:600;min-height:50px}
+/* L'affiche garde toute sa hauteur : on ne rogne que les côtés, et jamais le téléphone dessiné au centre (720 px de large sur 992 de haut) */
+#start{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;background:#0d0a22;overflow:auto}
+#affiche{display:block;width:100%;flex:1 1 0;min-height:250px;max-height:138vw;object-fit:cover;object-position:50.5% 50%;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+#start .card{flex:none;margin:auto;padding:0 18px calc(env(safe-area-inset-bottom) + 18px)}
+#start h1{font-size:clamp(44px,15vw,72px);text-shadow:0 4px 0 #7c1748,0 0 30px rgba(255,95,168,.55);color:#fff}
+#start .sub{margin:2px 0 12px}
+.menu{display:flex;flex-direction:column;gap:12px;width:min(100%,360px);margin:0 auto}
+.menu .big{font-size:24px;padding:14px}
+.duo{display:flex;gap:10px}
+.duo .ghost{flex:1;background:rgba(255,255,255,.07);font-weight:600;min-height:48px;padding:8px 6px}
+@media(orientation:landscape){
+  #start{flex-direction:row;align-items:stretch}
+  #affiche{order:2;flex:1 1 60%;width:auto;height:100%;min-height:0;max-height:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12%);mask:linear-gradient(90deg,transparent,#000 12%)}
+  #start .card{flex:0 1 380px;width:auto;padding:16px 10px 16px calc(env(safe-area-inset-left) + 20px)}
+  #start h1{font-size:clamp(40px,6vw,72px)}
+}
 
 /* ---- Barre d'onglets ---- */
 #nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(20,15,38,.97);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
@@ -144,7 +152,7 @@ h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .hasnav section{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
 body.hasnav:not(.inrun) #toast{bottom:calc(env(safe-area-inset-bottom) + 84px)}
 .card{margin:0 auto}
-#start .card,#pause .card,#results .card{margin:auto}
+#pause .card,#results .card{margin:auto}
 .tabs button{font-size:15px;padding:0 6px;min-height:44px}
 .tabs.scroll{overflow-x:auto;touch-action:pan-x;scrollbar-width:none}
 .tabs.scroll::-webkit-scrollbar{display:none}
