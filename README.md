@@ -8,27 +8,35 @@ Ouvre la page GitHub Pages du dépôt sur ton téléphone Android (Chrome), puis
 
 Sur ordinateur, le jeu démarre en mode démo : glisse la souris ou utilise les flèches pour regarder autour de toi, et Espace pour aspirer.
 
-## Le QG
+## Dans le jeu
 
-- **Grades** : 7 grades, de « Stagiaire du placard » à « Grand Maître du Drap ». L'XP vient des captures ; chaque grade débloque des esprits, des modes et des recettes.
-- **Modes** : Balade hantée (libre), Chrono-Frousse (90 s), Invasion ! (vagues, 3 fuites max), Panne de courant (lampe torche, points ×2).
-- **Inventaire** : le bocal (capacité limitée) et le sac à dos. Vends un esprit pour des crédits ou recycle-le en énergie.
-- **Boutique** : moteur d'aspirateur, bocal XXL, radar, consommables et couleurs du rayon.
-- **Labo** : énergie + esprits du bocal = gadgets utilisables en chasse (sablier, laque, turbo, piège, appât royal).
-- **Défis** : 3 défis du jour et 13 trophées.
-- **Spectropédie** : les 12 esprits, le pourcentage découvert et une fiche drôle pour chacun.
+- **Menu principal** : Jouer / Continuer, Comment jouer, Réglages (nom de l'agence, son, vibrations).
+- **Onglets** : QG, Missions, Boutique, Arsenal, Esprits (la Spectropédie).
+- **Missions** : 12 missions de clients (objectifs, esprits interdits, nuit, boss), 3 contrats du jour tirés au sort et 3 commandes du jour à livrer depuis le bocal. Jusqu'à 3 étoiles par mission.
+- **Lieux** : chez toi (caméra), manoir, supermarché, camping, métro, cimetière. Réussir la première mission d'un lieu en fait une destination pour toutes les chasses. En mission, on peut aussi rester chez soi : les meubles du lieu s'incrustent alors dans l'image de la caméra.
+- **Boutique** : 5 armes, 3 équipements de vision (dont l'infrarouge), 4 lampes, 5 gadgets, des objets, des améliorations et des couleurs.
+- **Économie** : la cote de chaque esprit change tous les jours (70 % à 150 % de sa valeur). Les commandes paient bien plus.
+- **Esprits** : 21, dont des nocturnes (dans le noir ou après 20 h), des invisibles (infrarouge ou UV) et des exclusivités de lieu.
+- **Modes** : Balade hantée, Chrono-Frousse, Invasion !, Panne de courant. **Labo**, **défis du jour** et **21 trophées**.
 
 ## Illustrations
 
-Le jeu dessine tout lui-même, mais il utilise automatiquement une image si elle existe (PNG à fond transparent) :
+Le jeu dessine tout lui-même. Pour remplacer un dessin ou un emoji par une image, dépose le fichier au bon endroit **et ajoute son chemin à `ART_LIST`** à la fin de `js/donnees.js`.
 
 | Fichier | Rôle |
 | --- | --- |
-| `img/logo.png` | logo de l'écran titre |
-| `img/ghosts/<id>.png` | un esprit : `bob`, `gerard`, `mamie`, `bebe`, `wifi`, `frigo`, `comptable`, `timide`, `selfie`, `raleur`, `chaussette`, `roi` |
-| `img/ui/<nom>.png` | icônes du QG : `inventaire`, `boutique`, `labo`, `spectropedie`, `defis` |
+| `img/logo.png` | logo du menu principal |
+| `img/ghosts/<id>.png` | un esprit (identifiants dans `TYPES`) |
+| `img/gear/<id>.png` | une arme, une lampe, un gadget (`GEAR`) ou un objet (`ITEMS`) |
+| `img/clients/<id>.png` | un client (`CLIENTS`) |
+| `img/decor/<id>.jpg` | un lieu, image paysage 3:2 : `salon`, `manoir`, `supermarche`, `camping`, `metro`, `cimetiere` |
+| `img/ui/<nom>.png` | icônes : `inventaire`, `boutique`, `labo`, `spectropedie`, `defis`, `missions`, `arsenal`, `commandes` |
 | `img/ui/grade0.png` … `grade6.png` | badges de grade |
 
 ## Fichiers
 
-- `index.html` : tout le jeu, en un seul fichier (canvas, caméra arrière, orientation de l'appareil, sauvegarde locale).
+- `index.html`, `style.css` : les écrans et leur habillage.
+- `js/donnees.js` : esprits, équipement, missions, prix. C'est ici qu'on règle l'équilibrage.
+- `js/esprits.js`, `js/decors.js` : dessins des esprits et des lieux.
+- `js/jeu.js` : la partie, les menus et la sauvegarde locale.
+- Ouvrir le jeu avec `#debug` expose `window.GH` pour les tests.
