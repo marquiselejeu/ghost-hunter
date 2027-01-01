@@ -1,4 +1,4 @@
-# Ghost Hunter 👻
+# Ghost Tracker 👻
 
 Jeu mobile humoristique en réalité augmentée : la caméra du téléphone filme le monde réel, des esprits cartoon et translucides s'y cachent ou s'y baladent, et on les traque en tournant le téléphone (gyroscope) pour les aspirer.
 
