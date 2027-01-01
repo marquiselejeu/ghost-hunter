@@ -71,18 +71,18 @@ const STARS=Array.from({length:70},(_,i)=>({a:(i*137.5)%360,e:12+(i*53)%48,s:.6+
 
 // Panorama peint : l'image couvre 180°, puis son reflet couvre l'autre moitié, donc pas de raccord visible
 function drawPano(im){
-  const span=180*im.height/im.width,top=5+span/2,nx=30,ny=Math.max(6,Math.round(span/8)),sw=im.width/nx,sh=im.height/ny,az=camAz();
+  const span=180*im.height/im.width,top=5+span/2,nx=60,ny=Math.max(6,Math.round(span/5)),sw=im.width/nx,sh=im.height/ny,az=camAz();
   const wide=Math.abs(cam.fwd[2])>.6?180:60;
-  for(let i=0;i<60;i++){
-    const a0=i*6,mid=((a0+3-az+540)%360)-180;if(Math.abs(mid)>wide)continue;
-    const flip=i>=30,c=flip?59-i:i;
+  for(let i=0;i<120;i++){
+    const a0=i*3,mid=((a0+1.5-az+540)%360)-180;if(Math.abs(mid)>wide)continue;
+    const flip=i>=60,c=flip?119-i:i;
     for(let j=0;j<ny;j++){
       const e0=top-j*span/ny,e1=top-(j+1)*span/ny;
-      const p=project(dir(flip?a0+6:a0,e0)),q=project(dir(flip?a0:a0+6,e0)),b=project(dir(flip?a0+6:a0,e1));
+      const p=project(dir(flip?a0+3:a0,e0)),q=project(dir(flip?a0:a0+3,e0)),b=project(dir(flip?a0+3:a0,e1));
       if(!p||!q||!b)continue;
       if(Math.max(p.x,q.x,b.x)<-60||Math.min(p.x,q.x,b.x)>W+60||Math.max(p.y,q.y,b.y)<-90||Math.min(p.y,q.y,b.y)>H+90)continue;
       ctx.save();ctx.transform((q.x-p.x)/sw,(q.y-p.y)/sw,(b.x-p.x)/sh,(b.y-p.y)/sh,p.x,p.y);
-      ctx.drawImage(im,c*sw,j*sh,sw,sh,-.5,-.5,sw*1.02+1,sh*1.05+1);ctx.restore();
+      const ew=Math.min(sw+1.5,im.width-c*sw),eh=Math.min(sh+1.5,im.height-j*sh);ctx.drawImage(im,c*sw,j*sh,ew,eh,0,0,ew,eh);ctx.restore();
     }
   }
 }
@@ -122,7 +122,8 @@ function drawRoom(id=''){
 }
 // Vignette d'un lieu pour les menus
 function placeThumb(cv,id){
-  const keep=[W,H,F,cam,ctx],x=cv.getContext('2d');
+  const keep=[W,H,F,cam,ctx],x=cv.getContext('2d'),im=IMG['decor-'+(id||'salon')];
+  if(im){const w=cv.width,h=cv.height,k=Math.max(w/im.width,h/im.height);x.setTransform(1,0,0,1,0,0);x.drawImage(im,(w-im.width*k)/2,(h-im.height*k)*.45,im.width*k,im.height*k);return}
   try{W=cv.width;H=cv.height;F=W*.9;ctx=x;const f=dir(id===''?30:id==='camping'?48:id==='cimetiere'?78:id==='metro'?20:10,0);cam={fwd:f,right:[f[1],-f[0],0],up:[0,0,1]};x.setTransform(1,0,0,1,0,0);drawRoom(id)}
   finally{[W,H,F,cam,ctx]=keep}
 }
