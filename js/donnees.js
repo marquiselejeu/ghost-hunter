@@ -242,6 +242,9 @@ const CONTRACT_NAMES=['Le duo du désordre','Une affaire de draps','Bouh en trop
    Ajouter le chemin ici quand une image est déposée : sinon le jeu garde son dessin ou l'emoji.
    ===================================================================== */
 const ART_LIST=[
-  ...['bob','gerard','mamie','bebe','wifi','frigo','comptable','timide','selfie','raleur','chaussette','roi'].map(k=>`img/ghosts/${k}.png`),
-  ...['inventaire','boutique','labo','spectropedie','defis'].map(k=>`img/ui/${k}.png`)
+  ...KEYS.map(k=>`img/ghosts/${k}.png`),
+  ...[...Object.keys(GEAR),...ITEM_KEYS].map(k=>`img/gear/${k}.png`),
+  ...Object.keys(CLIENTS).map(k=>`img/clients/${k}.png`),
+  ...['manoir','supermarche','camping','metro','cimetiere'].map(k=>`img/decor/${k}.jpg`),
+  ...['inventaire','boutique','labo','spectropedie','defis','missions','arsenal','commandes'].map(k=>`img/ui/${k}.png`)
 ];

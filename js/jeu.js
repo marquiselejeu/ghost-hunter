@@ -39,7 +39,7 @@ const artLoad=(key,src,cb)=>ART.has(src)&&loadImg(key,src,cb);
 KEYS.forEach(k=>artLoad(k,`img/ghosts/${k}.png`));
 GEAR_KEYS.forEach(k=>artLoad('gear-'+k,`img/gear/${k}.png`));
 ITEM_KEYS.forEach(k=>artLoad('item-'+k,`img/gear/${k}.png`));
-Object.keys(CLIENTS).forEach(k=>artLoad('client-'+k,`img/clients/${k}.png`));
+Object.keys(CLIENTS).forEach(k=>artLoad('client-'+k,`img/clients/${k}.png`,()=>refreshHub()));
 PLACE_KEYS.forEach(k=>artLoad('decor-'+(k||'salon'),`img/decor/${k||'salon'}.jpg`));
 // Image si elle existe, sinon emoji
 const pic=(key,ic)=>IMG[key]?`<img src="${IMG[key].src}" alt="">`:ic;
@@ -521,12 +521,14 @@ function render(){
   ctx.textAlign='center';ctx.font='600 15px Fredoka, sans-serif';
   if(target&&target.catch>0){
     ctx.strokeStyle=acc;ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,R+12,-Math.PI/2,-Math.PI/2+target.catch*Math.PI*2);ctx.stroke();ctx.lineCap='butt';
-    ctx.fillStyle='#fff';ctx.fillText(S.seen[target.type]?TYPES[target.type].name:'Esprit inconnu',cx,cy+R+38);
-  }else if(target&&!bad){ctx.fillStyle='#ff5fa8';ctx.fillText(isGoal(target.type)?'🎯 Cible ! '+arme().verb:arme().verb,cx,cy+R+34)}
-  if(bad){ctx.fillStyle='#ff6b6b';ctx.font='700 18px Fredoka, sans-serif';ctx.fillText('⛔ PAS CELUI-LÀ !',cx,cy-R-22)}
+    ctx.fillStyle='#fff';label(S.seen[target.type]?TYPES[target.type].name:'Esprit inconnu',cx,cy+R+38);
+  }else if(target&&!bad){ctx.fillStyle='#ff5fa8';label(isGoal(target.type)?'🎯 Cible ! '+arme().verb:arme().verb,cx,cy+R+34)}
+  if(bad){ctx.fillStyle='#ff6b6b';ctx.font='700 18px Fredoka, sans-serif';label('⛔ PAS CELUI-LÀ !',cx,cy-R-22)}
   if(S.up.radar>=2)edgeArrow();
   radar();
 }
+// Texte bordé de sombre, lisible sur n'importe quel décor
+function label(s,x,y){ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='rgba(18,12,32,.85)';ctx.strokeText(s,x,y);ctx.fillText(s,x,y)}
 function edgeArrow(){
   let bestS=null,ba=1e9;
   for(const s of spirits){if(s.caught>=0||s.fled)continue;const p=s.p;if(p&&p.x>0&&p.x<W&&p.y>0&&p.y<H)return;
@@ -933,7 +935,7 @@ function setTorch(on){const tr=torchTrack();if(!tr){torchOn=false;return}if(on==
 function renderTools(){
   const el=$('tools');if(!run){el.hidden=true;return}
   let h='';
-  if(vision()?.ir)h+=`<button id="irBtn" class="${run.ir?'on':''}" aria-label="Vision infrarouge" aria-pressed="${run.ir}">🥽</button>`;
+  if(vision()?.ir)h+=`<button id="irBtn" class="${run.ir?'on':''}" aria-label="Vision infrarouge" aria-pressed="${run.ir}">${pic('gear-'+S.gear.vision,'🥽')}</button>`;
   if(lampe()&&useAR()&&torchTrack())h+=`<button id="torchBtn" class="${torchOn?'on':''}" aria-label="Lampe du téléphone" aria-pressed="${torchOn}">🔦</button>`;
   el.innerHTML=h;el.hidden=!h;
   if($('irBtn'))$('irBtn').onclick=()=>{if(!run.ir&&run.irB<.15)return toast('Batterie presque vide.','Laisse-la recharger quelques secondes.');run.ir=!run.ir;tone(run.ir?1200:500,.12,'sine',.08);renderTools()};
